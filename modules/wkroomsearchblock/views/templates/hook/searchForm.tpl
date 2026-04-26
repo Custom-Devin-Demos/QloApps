@@ -20,7 +20,7 @@
 * @license https://opensource.org/license/osl-3-0-php Open Software License version 3.0
 *}
 
-<form method="POST" id="search_hotel_block_form">
+<form method="POST" id="search_hotel_block_form" role="search">
     {hook h='displaySearchFormFieldsBefore'}
     {block name="search_form_fields_wrapper"}
         <div class="grid" id="search_form_fields_wrapper" style="grid-template-columns: repeat({$total_columns}, 1fr);">

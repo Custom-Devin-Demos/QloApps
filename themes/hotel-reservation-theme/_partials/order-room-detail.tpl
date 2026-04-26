@@ -25,7 +25,7 @@
         {block name='order_room_detail_room_image'}
             <div class="col-xs-3 col-sm-2">
                 <a href="{$link->getProductLink($data_v.id_product)|escape:'html':'UTF-8'}" title="{$data_v.name|escape:'html':'UTF-8'}" target="_blank">
-                    <img class="img img-responsive img-room-type" src="{$data_v.cover_img|escape:'html':'UTF-8'}" />
+                    <img class="img img-responsive img-room-type" src="{$data_v.cover_img|escape:'html':'UTF-8'}" alt="{$data_v.name|escape:'html':'UTF-8'}" />
                 </a>
             </div>
         {/block}
@@ -126,7 +126,7 @@
                                                 {/if}
                                                 {if (isset($rm_v.extra_demands) && $rm_v.extra_demands) || isset($rm_v.additional_services) && $rm_v.additional_services}
                                                     <span class="order-price-info">
-                                                        <img src="{$img_dir}icon/icon-info.svg" />
+                                                        <img src="{$img_dir}icon/icon-info.svg" alt="" />
                                                     </span>
                                                     <div class="price-info-container" style="display: none;">
                                                         <div class="price-info-tooltip-cont">

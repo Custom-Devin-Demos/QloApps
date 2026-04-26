@@ -84,7 +84,7 @@
 														<div class="row">
 															<div class="col-xs-3 col-sm-2">
 																<a href="{$link->getProductLink($data_v['id_product'])}">
-																	<img src="{$data_v['cover_img']}" class="img-responsive"/>
+																	<img src="{$data_v['cover_img']}" class="img-responsive" alt="{$data_v['name']|escape:'html':'UTF-8'}"/>
 																</a>
 															</div>
 															<div class="col-xs-9 col-sm-10">
@@ -160,7 +160,7 @@
 																				{/if}
 																				{if (isset($rm_v['extra_demands']) && $rm_v['extra_demands']) || isset($rm_v['additional_services']) && $rm_v['additional_services']}
 																					<span class="order-price-info">
-																						<img src="{$img_dir}icon/icon-info.svg" />
+																						<img src="{$img_dir}icon/icon-info.svg" alt="" />
 																					</span>
 																					<div class="price-info-container" style="display:none">
 																						<div class="price-info-tooltip-cont">
@@ -218,7 +218,7 @@
 															{block name='order_hotel_product_image'}
 																<div class="col-xs-3 col-sm-2">
 																	<a href="{$link->getProductLink($product.id_product)|escape:'html':'UTF-8'}" title="{$product.product_name|escape:'html':'UTF-8'}" target="_blank">
-																		<img class="img img-responsive img-room-type" src="{$product.cover_img|escape:'html':'UTF-8'}" />
+																		<img class="img img-responsive img-room-type" src="{$product.cover_img|escape:'html':'UTF-8'}" alt="{$product.product_name|escape:'html':'UTF-8'}" />
 																	</a>
 																</div>
 															{/block}
@@ -297,7 +297,7 @@
 															{block name='order_hotel_product_image'}
 																<div class="col-xs-3 col-sm-2">
 																	<a href="{$link->getProductLink($product.id_product)|escape:'html':'UTF-8'}" title="{$product.product_name|escape:'html':'UTF-8'}" target="_blank">
-																		<img class="img img-responsive img-room-type" src="{$product.cover_img|escape:'html':'UTF-8'}" />
+																		<img class="img img-responsive img-room-type" src="{$product.cover_img|escape:'html':'UTF-8'}" alt="{$product.product_name|escape:'html':'UTF-8'}" />
 																	</a>
 																</div>
 															{/block}

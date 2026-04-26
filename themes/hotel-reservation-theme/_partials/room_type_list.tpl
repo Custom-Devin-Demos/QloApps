@@ -31,7 +31,7 @@
 					{block name='room_type_list_room_image'}
 						<div class="col-sm-4">
 								<a href="{$room_v['product_link']|escape:'htmlall':'UTF-8'}">
-								<img src="{$room_v['image']|escape:'htmlall':'UTF-8'}" class="img-responsive room-type-image">
+								<img src="{$room_v['image']|escape:'htmlall':'UTF-8'}" class="img-responsive room-type-image" alt="{$room_v['name']|escape:'htmlall':'UTF-8'}">
 								{block name='displayRoomTypeListImageAfter'}
 									{hook h='displayRoomTypeListImageAfter' product=$room_v}
 								{/block}
@@ -60,7 +60,7 @@
 											{if !empty($room_v['feature'])}
 												<p class="rm_amenities_cont">
 													{foreach from=$room_v['feature'] key=feat_k item=feat_v}
-														<img title="{$feat_v.name|escape:'htmlall':'UTF-8'}" src="{$link->getMediaLink("`$feat_img_dir`{$feat_v.value}")|escape:'htmlall':'UTF-8'}" class="rm_amen">
+														<img title="{$feat_v.name|escape:'htmlall':'UTF-8'}" src="{$link->getMediaLink("`$feat_img_dir`{$feat_v.value}")|escape:'htmlall':'UTF-8'}" class="rm_amen" alt="{$feat_v.name|escape:'htmlall':'UTF-8'}">
 													{/foreach}
 												</p>
 											{/if}

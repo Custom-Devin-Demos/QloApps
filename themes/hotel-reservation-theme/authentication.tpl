@@ -42,7 +42,7 @@
 	{assign var="dniExist" value=false}
 	{if !isset($email_create)}
 		<!--{if isset($authentification_error)}
-		<div class="alert alert-danger">
+		<div class="alert alert-danger" role="alert">
 			{if {$authentification_error|@count} == 1}
 				<p>{l s='There\'s at least one error'} :</p>
 				{else}
@@ -65,15 +65,15 @@
 			{/if}
 			<div class="col-xs-12 col-sm-6">
 				{block name='authentication_create_account_form'}
-					<form action="{$link->getPageLink('authentication', true)|escape:'html':'UTF-8'}" method="post" id="create-account_form" class="box">
+					<form action="{$link->getPageLink('authentication', true)|escape:'html':'UTF-8'}" method="post" id="create-account_form" class="box" aria-label="{l s='Create an account'}">
 						<h3 class="page-subheading">{l s='Create an account'}</h3>
 						<div class="form_content clearfix">
 							<p class="content">{l s='Please enter your email address to create an account.'}</p>
 							<div class="alert alert-info" id="create_account_information" style="display:none"></div>
-							<div class="alert alert-danger" id="create_account_error" style="display:none"></div>
+							<div class="alert alert-danger" id="create_account_error" style="display:none" role="alert"></div>
 							<div class="form-group">
 								<label for="email_create" class="">{l s='Email address'}</label>
-								<input type="email" class="is_required validate account_input form-control" data-validate="isEmail" id="email_create" name="email_create" value="{if isset($smarty.post.email_create)}{$smarty.post.email_create|stripslashes}{/if}" />
+								<input type="email" class="is_required validate account_input form-control" data-validate="isEmail" id="email_create" name="email_create" value="{if isset($smarty.post.email_create)}{$smarty.post.email_create|stripslashes}{/if}" aria-required="true" />
 							</div>
 							{block name='authentication_create_account_submit'}
 								<div class="submit">
@@ -92,16 +92,16 @@
 			</div>
 			<div class="col-xs-12 col-sm-6">
 				{block name='authentication_login_form'}
-					<form action="{$link->getPageLink('authentication', true)|escape:'html':'UTF-8'}" method="post" id="login_form" class="box">
+					<form action="{$link->getPageLink('authentication', true)|escape:'html':'UTF-8'}" method="post" id="login_form" class="box" aria-label="{l s='Log in to your account'}">
 						<h3 class="page-subheading">{l s='Already registered?'}</h3>
 						<div class="form_content clearfix">
 							<div class="form-group">
 								<label class="" for="email">{l s='Email address'}</label>
-								<input class="is_required validate account_input form-control" data-validate="isEmail" type="email" id="email" name="email" value="{if isset($smarty.post.email)}{$smarty.post.email|stripslashes}{/if}" />
+								<input class="is_required validate account_input form-control" data-validate="isEmail" type="email" id="email" name="email" value="{if isset($smarty.post.email)}{$smarty.post.email|stripslashes}{/if}" aria-required="true" />
 							</div>
 							<div class="form-group">
 								<label class="" for="passwd">{l s='Password'}</label>
-								<input class="is_required validate account_input form-control" type="password" data-validate="isPasswd" id="passwd" name="passwd" value="" />
+								<input class="is_required validate account_input form-control" type="password" data-validate="isPasswd" id="passwd" name="passwd" value="" aria-required="true" />
 							</div>
 							{block name='displayLoginFormFieldsAfter'}
 								{hook h='displayLoginFormFieldsAfter'}
@@ -237,7 +237,7 @@
 								{elseif $field_name eq "address1"}
 									<div class="required form-group">
 										<label for="address1">{l s='Address'} <sup>*</sup></label>
-										<input type="text" class="form-control" name="address1" id="address1" value="{if isset($smarty.post.address1)}{$smarty.post.address1}{/if}" />
+										<input type="text" class="form-control" name="address1" id="address1" value="{if isset($smarty.post.address1)}{$smarty.post.address1}{/if}" aria-required="true" />
 									</div>
 								{elseif $field_name eq "address2"}
 									<div class="form-group is_customer_param">
@@ -248,18 +248,18 @@
 									{assign var='postCodeExist' value=true}
 									<div class="required postcode form-group">
 										<label for="postcode">{l s='Zip/Postal Code'} <sup>*</sup></label>
-										<input type="text" class="validate form-control" name="postcode" id="postcode" data-validate="isPostCode" value="{if isset($smarty.post.postcode)}{$smarty.post.postcode}{/if}"/>
+										<input type="text" class="validate form-control" name="postcode" id="postcode" data-validate="isPostCode" value="{if isset($smarty.post.postcode)}{$smarty.post.postcode}{/if}" aria-required="true"/>
 									</div>
 								{elseif $field_name eq "city"}
 									<div class="required form-group">
 										<label for="city">{l s='City'} <sup>*</sup></label>
-										<input type="text" class="form-control" name="city" id="city" value="{if isset($smarty.post.city)}{$smarty.post.city}{/if}" />
+										<input type="text" class="form-control" name="city" id="city" value="{if isset($smarty.post.city)}{$smarty.post.city}{/if}" aria-required="true" />
 									</div>
 									<!-- if customer hasn't update his layout address, country has to be verified but it's deprecated -->
 								{elseif $field_name eq "Country:name" || $field_name eq "country"}
 									<div class="required select form-group">
 										<label for="id_country">{l s='Country'} <sup>*</sup></label>
-										<select name="id_country" id="id_country" class="form-control">
+										<select name="id_country" id="id_country" class="form-control" aria-required="true">
 											{foreach from=$countries item=v}
 												<option value="{$v.id_country}"{if (isset($smarty.post.id_country) AND  $smarty.post.id_country == $v.id_country) OR (!isset($smarty.post.id_country) && $sl_country == $v.id_country)} selected="selected"{/if}>{$v.name}</option>
 											{/foreach}
@@ -286,7 +286,7 @@
 							{if $postCodeExist eq false}
 								<div class="required postcode unvisible form-group">
 									<label for="postcode">{l s='Zip/Postal Code'} <sup>*</sup></label>
-									<input type="text" class="validate form-control" name="postcode" id="postcode" data-validate="isPostCode" value="{if isset($smarty.post.postcode)}{$smarty.post.postcode}{/if}"/>
+									<input type="text" class="validate form-control" name="postcode" id="postcode" data-validate="isPostCode" value="{if isset($smarty.post.postcode)}{$smarty.post.postcode}{/if}" aria-required="true"/>
 								</div>
 							{/if}
 							{if $dniExist eq false}
@@ -478,15 +478,15 @@
 					</div>
 					<div class="required form-group">
 						<label for="customer_firstname">{l s='First name'} <sup>*</sup></label>
-						<input onkeyup="$('#firstname').val(this.value);" type="text" class="is_required validate form-control" data-validate="isName" id="customer_firstname" name="customer_firstname" value="{if isset($smarty.post.customer_firstname)}{$smarty.post.customer_firstname}{/if}" />
+						<input onkeyup="$('#firstname').val(this.value);" type="text" class="is_required validate form-control" data-validate="isName" id="customer_firstname" name="customer_firstname" aria-required="true" value="{if isset($smarty.post.customer_firstname)}{$smarty.post.customer_firstname}{/if}" />
 					</div>
 					<div class="required form-group">
 						<label for="customer_lastname">{l s='Last name'} <sup>*</sup></label>
-						<input onkeyup="$('#lastname').val(this.value);" type="text" class="is_required validate form-control" data-validate="isName" id="customer_lastname" name="customer_lastname" value="{if isset($smarty.post.customer_lastname)}{$smarty.post.customer_lastname}{/if}" />
+						<input onkeyup="$('#lastname').val(this.value);" type="text" class="is_required validate form-control" data-validate="isName" id="customer_lastname" name="customer_lastname" aria-required="true" value="{if isset($smarty.post.customer_lastname)}{$smarty.post.customer_lastname}{/if}" />
 					</div>
 					<div class="required form-group">
 						<label for="email">{l s='Email'} <sup>*</sup></label>
-						<input type="email" class="is_required validate form-control" data-validate="isEmail" id="email" name="email" value="{if isset($smarty.post.email)}{$smarty.post.email}{/if}" />
+						<input type="email" class="is_required validate form-control" data-validate="isEmail" id="email" name="email" value="{if isset($smarty.post.email)}{$smarty.post.email}{/if}" aria-required="true" />
 					</div>
 					<div class="required form-group">
 						<label for="customer_phone">{l s='Phone'} {if isset($one_phone_at_least) && $one_phone_at_least}<sup>*</sup>{/if}</label>
@@ -494,7 +494,7 @@
 					</div>
 					<div class="required password form-group">
 						<label for="passwd">{l s='Password'} <sup>*</sup></label>
-						<input type="password" class="is_required validate form-control" data-validate="isPasswd" name="passwd" id="passwd" />
+						<input type="password" class="is_required validate form-control" data-validate="isPasswd" name="passwd" id="passwd" aria-required="true" />
 						<span class="form_info">{l s='(Five characters minimum)'}</span>
 					</div>
 					{if isset($birthday) && $birthday}
@@ -603,17 +603,17 @@
 							{elseif $field_name eq "firstname"}
 								<p class="required form-group">
 									<label for="firstname">{l s='First name'} <sup>*</sup></label>
-									<input type="text" class="form-control" id="firstname" name="firstname" value="{if isset($smarty.post.firstname)}{$smarty.post.firstname}{/if}" />
+									<input type="text" class="form-control" id="firstname" name="firstname" value="{if isset($smarty.post.firstname)}{$smarty.post.firstname}{/if}" aria-required="true" />
 								</p>
 							{elseif $field_name eq "lastname"}
 								<p class="required form-group">
 									<label for="lastname">{l s='Last name'} <sup>*</sup></label>
-									<input type="text" class="form-control" id="lastname" name="lastname" value="{if isset($smarty.post.lastname)}{$smarty.post.lastname}{/if}" />
+									<input type="text" class="form-control" id="lastname" name="lastname" value="{if isset($smarty.post.lastname)}{$smarty.post.lastname}{/if}" aria-required="true" />
 								</p>
 							{elseif $field_name eq "address1"}
 								<p class="required form-group">
 									<label for="address1">{l s='Address'} <sup>*</sup></label>
-									<input type="text" class="form-control" name="address1" id="address1" value="{if isset($smarty.post.address1)}{$smarty.post.address1}{/if}" />
+									<input type="text" class="form-control" name="address1" id="address1" value="{if isset($smarty.post.address1)}{$smarty.post.address1}{/if}" aria-required="true" />
 									<span class="inline-infos">{l s='Street address, P.O. Box, Company name, etc.'}</span>
 								</p>
 							{elseif $field_name eq "address2"}
@@ -626,18 +626,18 @@
 								{assign var='postCodeExist' value=true}
 								<p class="required postcode form-group">
 									<label for="postcode">{l s='Zip/Postal Code'} <sup>*</sup></label>
-									<input type="text" class="validate form-control" name="postcode" id="postcode" data-validate="isPostCode" value="{if isset($smarty.post.postcode)}{$smarty.post.postcode}{/if}"/>
+									<input type="text" class="validate form-control" name="postcode" id="postcode" data-validate="isPostCode" value="{if isset($smarty.post.postcode)}{$smarty.post.postcode}{/if}" aria-required="true"/>
 								</p>
 							{elseif $field_name eq "city"}
 								<p class="required form-group">
 									<label for="city">{l s='City'} <sup>*</sup></label>
-									<input type="text" class="form-control" name="city" id="city" value="{if isset($smarty.post.city)}{$smarty.post.city}{/if}" />
+									<input type="text" class="form-control" name="city" id="city" value="{if isset($smarty.post.city)}{$smarty.post.city}{/if}" aria-required="true" />
 								</p>
 								<!-- if customer hasn't update his layout address, country has to be verified but it's deprecated -->
 							{elseif $field_name eq "Country:name" || $field_name eq "country"}
 								<p class="required select form-group">
 									<label for="id_country">{l s='Country'} <sup>*</sup></label>
-									<select name="id_country" id="id_country" class="form-control">
+									<select name="id_country" id="id_country" class="form-control" aria-required="true">
 										<option value="">-</option>
 										{foreach from=$countries item=v}
 										<option value="{$v.id_country}"{if (isset($smarty.post.id_country) AND $smarty.post.id_country == $v.id_country) OR (!isset($smarty.post.id_country) && $sl_country == $v.id_country)} selected="selected"{/if}>{$v.name}</option>
@@ -657,7 +657,7 @@
 						{if $postCodeExist eq false}
 							<p class="required postcode form-group unvisible">
 								<label for="postcode">{l s='Zip/Postal Code'} <sup>*</sup></label>
-								<input type="text" class="validate form-control" name="postcode" id="postcode" data-validate="isPostCode" value="{if isset($smarty.post.postcode)}{$smarty.post.postcode}{/if}"/>
+								<input type="text" class="validate form-control" name="postcode" id="postcode" data-validate="isPostCode" value="{if isset($smarty.post.postcode)}{$smarty.post.postcode}{/if}" aria-required="true"/>
 							</p>
 						{/if}
 						{if $stateExist eq false}

@@ -89,7 +89,7 @@
 				</table>
 			</div>
 		{else}
-			<div class="alert alert-warning">{l s='You have no booking refund requests.'}</div>
+			<div class="alert alert-warning" role="alert">{l s='You have no booking refund requests.'}</div>
 		{/if}
 	</div>
 
