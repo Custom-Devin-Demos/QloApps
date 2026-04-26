@@ -69,7 +69,7 @@
 			{/if}
 		</div>
 	{else}
-		<div class="alert alert-danger">
+		<div class="alert alert-danger" role="alert">
 			{l s='This page does not exist.'}
 		</div>
 	{/if}

@@ -383,12 +383,10 @@ class AdminTestimonialsModuleSettingController extends ModuleAdminController
                     if (isset($position) && $objTestimonialBlock->updatePosition($way, $position)) {
                         echo 'ok position '.(int) $position.' for testimonial block '.(int) $pos[1].'\r\n';
                     } else {
-                        echo '{"hasError" : true, "errors" : "Can not update testimonial block position '.
-                        (int) $idTestimonialBlock.' to position '.(int) $position.' "}';
+                        echo '{"hasError" : true, "errors" : "'.$this->l('Can not update testimonial block position').' '.(int) $idTestimonialBlock.' '.$this->l('to position').' '.(int) $position.'"}';
                     }
                 } else {
-                    echo '{"hasError" : true, "errors" : "This testimonial block ('.(int) $idTestimonialBlock.
-                    ') can t be loaded"}';
+                    echo '{"hasError" : true, "errors" : "'.$this->l('This testimonial block').' ('.(int) $idTestimonialBlock.') '.$this->l('can not be loaded').'"}';
                 }
                 break;
             }

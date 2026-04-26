@@ -40,7 +40,7 @@
 							<h2 class="page-heading">{l s='Your booking cart'}</h2>
 						{/block}
 
-						<p class="alert alert-warning">{l s='The hotel is currently not accepting any bookings.'}</p>
+						<p class="alert alert-warning" role="alert">{l s='The hotel is currently not accepting any bookings.'}</p>
 					{else}
 						{if $productNumber}
 
@@ -105,7 +105,7 @@
 																								<label for="customer_guest_detail" id="customer_guest_detail_txt">{l s='Booking for someone else?'}</label>
 																							</p>
 																							{if isset($customerGuestDetailErrors) && $customerGuestDetailErrors}
-																								<div class="alert alert-danger" id="customer_guest_detail_errors">
+																								<div class="alert alert-danger" id="customer_guest_detail_errors" role="alert">
 																									<p>{if $customerGuestDetailErrors|@count > 1}{l s='There are %d errors' sprintf=$customerGuestDetailErrors|@count}{else}{l s='There is %d error' sprintf=$customerGuestDetailErrors|@count}{/if}</p>
 																									<ol>
 																										{foreach from=$customerGuestDetailErrors key=k item=customerGuestDetailError}
@@ -126,17 +126,17 @@
 																									</div>
 																									<div class="required form-group col-sm-5">
 																										<label for="firstname">{l s='First name'} <sup>*</sup></label>
-																										<input type="text" class="text form-control validate is_required" id="customer_guest_detail_firstname" name="customer_guest_detail_firstname" data-validate="isName" data-maxSize="32"{if isset($smarty.post.customer_guest_detail_firstname) && $smarty.post.customer_guest_detail_firstname}  value="{$smarty.post.customer_guest_detail_firstname}"{elseif isset($customer_guest_detail) && $customer_guest_detail.firstname} value="{$customer_guest_detail.firstname}"{/if}/>
+																										<input type="text" class="text form-control validate is_required" id="customer_guest_detail_firstname" name="customer_guest_detail_firstname" data-validate="isName" data-maxSize="32" aria-required="true"{if isset($smarty.post.customer_guest_detail_firstname) && $smarty.post.customer_guest_detail_firstname}  value="{$smarty.post.customer_guest_detail_firstname}"{elseif isset($customer_guest_detail) && $customer_guest_detail.firstname} value="{$customer_guest_detail.firstname}"{/if}/>
 																									</div>
 																									<div class="required form-group col-sm-5">
 																										<label for="lastname">{l s='Last name'} <sup>*</sup></label>
-																										<input type="text" class="form-control validate is_required" id="customer_guest_detail_lastname" name="customer_guest_detail_lastname" data-validate="isName" data-maxSize="32"{if isset($smarty.post.customer_guest_detail_lastname) && $smarty.post.customer_guest_detail_lastname}  value="{$smarty.post.customer_guest_detail_lastname}"{elseif isset($customer_guest_detail) && $customer_guest_detail.lastname} value="{$customer_guest_detail.lastname}"{/if}/>
+																										<input type="text" class="form-control validate is_required" id="customer_guest_detail_lastname" name="customer_guest_detail_lastname" data-validate="isName" data-maxSize="32" aria-required="true"{if isset($smarty.post.customer_guest_detail_lastname) && $smarty.post.customer_guest_detail_lastname}  value="{$smarty.post.customer_guest_detail_lastname}"{elseif isset($customer_guest_detail) && $customer_guest_detail.lastname} value="{$customer_guest_detail.lastname}"{/if}/>
 																									</div>
 																								</div>
 																								<div class="row">
 																									<div class="required text form-group col-sm-6">
 																										<label for="email">{l s='Email'} <sup>*</sup></label>
-																										<input type="email" class="text form-control validate is_required" id="customer_guest_detail_email" name="customer_guest_detail_email" data-validate="isEmail" data-maxSize="128"{if isset($smarty.post.customer_guest_detail_email) && $smarty.post.customer_guest_detail_email}  value="{$smarty.post.customer_guest_detail_email}"{elseif isset($customer_guest_detail) && $customer_guest_detail.email} value="{$customer_guest_detail.email}"{/if}/>
+																										<input type="email" class="text form-control validate is_required" id="customer_guest_detail_email" name="customer_guest_detail_email" data-validate="isEmail" data-maxSize="128" aria-required="true"{if isset($smarty.post.customer_guest_detail_email) && $smarty.post.customer_guest_detail_email}  value="{$smarty.post.customer_guest_detail_email}"{elseif isset($customer_guest_detail) && $customer_guest_detail.email} value="{$customer_guest_detail.email}"{/if}/>
 																									</div>
 																								</div>
 																								<div class="row">
@@ -284,7 +284,7 @@
 																	{/if}
 																</span>
 																<span class="voucher_apply_state pull-right">
-																	<img src="{$img_dir}/icon/form-ok-circle.svg" /> {l s='Applied'}
+																	<img src="{$img_dir}/icon/form-ok-circle.svg" alt="{l s='Applied'}" /> {l s='Applied'}
 																</span>
 															</div>
 														{/foreach}
@@ -340,7 +340,7 @@
 								{include file="$tpl_dir./errors.tpl"}
 							{/block}
 
-							<p class="alert alert-warning">{l s='You have not added any rooms or products to your cart yet.'}</p>
+							<p class="alert alert-warning" role="alert">{l s='You have not added any rooms or products to your cart yet.'}</p>
 						{/if}
 						{block name='order_opc_js_vars'}
 							{strip}

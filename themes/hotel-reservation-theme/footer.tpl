@@ -33,6 +33,7 @@
 					{/block}
 				</div><!-- #columns -->
 			</div><!-- .columns-container -->
+			</main>
 			{block name='displayFooter'}
 				{if isset($HOOK_FOOTER)}
 					{block name='displayFooterBefore'}
@@ -40,7 +41,7 @@
 					{/block}
 					<!-- Footer -->
 					<div class="footer-container">
-						<footer id="footer"  class="container">
+						<footer id="footer" role="contentinfo" class="container">
 							<div class="row margin-btm-50">{$HOOK_FOOTER}</div>
 						</footer>
 						{block name='displayAfterDefautlFooterHook'}

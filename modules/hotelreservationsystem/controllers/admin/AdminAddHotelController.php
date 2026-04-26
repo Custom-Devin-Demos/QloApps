@@ -421,27 +421,27 @@ class AdminAddHotelController extends ModuleAdminController
         foreach ($addressValidation['size'] as $field => $maxSize) {
             if ('phone' == $field && Tools::strlen($phone) > $maxSize) {
                 $this->errors[] = sprintf(
-                    Tools::displayError('The Hotel phone number is too long (%1$d chars max).'),
+                    Tools::displayError($this->l('The Hotel phone number is too long (%1$d chars max).')),
                     $maxSize
                 );
             } else if ('address1' == $field && Tools::strlen($address) > $maxSize) {
                 $this->errors[] = sprintf(
-                    Tools::displayError('The Hotel address is too long (%1$d chars max).'),
+                    Tools::displayError($this->l('The Hotel address is too long (%1$d chars max).')),
                     $maxSize
                 );
             }  else if ('city' == $field && Tools::strlen($city) > $maxSize) {
                 $this->errors[] = sprintf(
-                    Tools::displayError('The Hotel city name is too long (%1$d chars max).'),
+                    Tools::displayError($this->l('The Hotel city name is too long (%1$d chars max).')),
                     $maxSize
                 );
             } else if ('postcode' == $field && Tools::strlen($zipcode) > $maxSize) {
                 $this->errors[] = sprintf(
-                    Tools::displayError('The Hotel zip code is too long (%1$d chars max).'),
+                    Tools::displayError($this->l('The Hotel zip code is too long (%1$d chars max).')),
                     $maxSize
                 );
             } else if (($value = Tools::getValue($field)) && Tools::strlen($value) > $maxSize) {
                 $this->errors[] = sprintf(
-                    Tools::displayError('The Hotel %1$s field is too long (%2$d chars max).'),
+                    Tools::displayError($this->l('The Hotel %1$s field is too long (%2$d chars max).')),
                     $field,
                     $maxSize
                 );

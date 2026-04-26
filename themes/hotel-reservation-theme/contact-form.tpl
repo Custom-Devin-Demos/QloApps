@@ -87,9 +87,9 @@
 			<div class="col-sm-6 {if !(isset($gblHtlAddress) && $gblHtlAddress) && !(isset($gblHtlPhone) && $gblHtlPhone) && !(isset($gblHtlEmail) && $gblHtlEmail)} col-sm-offset-3 {/if}">
 				{block name='contact_form_content'}
 				{if isset($customerThread.token)}
-					<form action="{$link->getPageLink('contact', null, null, array('token' => $customerThread.token))}" method="post" class="contact-form-box" enctype="multipart/form-data">
+					<form action="{$link->getPageLink('contact', null, null, array('token' => $customerThread.token))}" method="post" class="contact-form-box" enctype="multipart/form-data" aria-label="{l s='Contact form'}">
 				{else}
-					<form action="{$link->getPageLink('contact')}" method="post" class="contact-form-box" enctype="multipart/form-data">
+					<form action="{$link->getPageLink('contact')}" method="post" class="contact-form-box" enctype="multipart/form-data" aria-label="{l s='Contact form'}">
 				{/if}
 					{if isset($displayContactName) && $displayContactName}
 						<div class="form-group row">
@@ -107,9 +107,9 @@
 									{l s='Email'}*
 								</label>
 								{if isset($customerThread.email)}
-									<input class="form-control contact_input" type="email" id="email" name="from" value="{if isset($customerThread.email)}{$customerThread.email|escape:'html':'UTF-8'}" readonly="readonly"{/if} />
+									<input class="form-control contact_input" type="email" id="email" name="from" value="{if isset($customerThread.email)}{$customerThread.email|escape:'html':'UTF-8'}" readonly="readonly"{/if} aria-required="true" />
 								{else}
-									<input class="form-control contact_input validate" type="email" id="email" name="from" data-validate="isEmail" value="{if isset($smarty.post.email)}{$smarty.post.email}{else}{$email|escape:'html':'UTF-8'}{/if}" />
+									<input class="form-control contact_input validate" type="email" id="email" name="from" data-validate="isEmail" value="{if isset($smarty.post.email)}{$smarty.post.email}{else}{$email|escape:'html':'UTF-8'}{/if}" aria-required="true" />
 								{/if}
 							</div>
 						</div>
@@ -128,7 +128,7 @@
 								<label for="subject" class="control-label">
 									{l s='Title'}*
 								</label>
-								<input class="form-control contact_input" type="text" id="subject" name="subject" value="{if isset($smarty.post.subject)}{$smarty.post.subject}{else if isset($customerThread.subject)}{$customerThread.subject|escape:'html':'UTF-8'}{/if}" {if isset($customerThread.subject)}readonly="readonly"{/if}/>
+								<input class="form-control contact_input" type="text" id="subject" name="subject" aria-required="true" value="{if isset($smarty.post.subject)}{$smarty.post.subject}{else if isset($customerThread.subject)}{$customerThread.subject|escape:'html':'UTF-8'}{/if}" {if isset($customerThread.subject)}readonly="readonly"{/if}/>
 							</div>
 						</div>
 						{if !isset($customerThread.id_contact) && isset($allowContactSelection) && $allowContactSelection}
@@ -167,7 +167,7 @@
 								<label for="message" class="control-label">
 									{l s='Message/Query'}*
 								</label>
-								<textarea class="form-control contact_textarea" id="message" name="message">{if isset($message)}{$message|escape:'html':'UTF-8'|stripslashes}{/if}</textarea>
+								<textarea class="form-control contact_textarea" id="message" name="message" aria-required="true">{if isset($message)}{$message|escape:'html':'UTF-8'|stripslashes}{/if}</textarea>
 							</div>
 						</div>
 						{if $fileupload == 1}
@@ -211,7 +211,7 @@
 							</div>
 							<div class="hotel-address-container">
 								<div class="col-xs-4">
-									<img class="htl-img" style="width:100%" src="{$hotel['image_url']}">
+									<img class="htl-img" style="width:100%" src="{$hotel['image_url']}" alt="{$hotel['hotel_name']|escape:'html':'UTF-8'}">
 								</div>
 								<div class="col-xs-8">
 									<p class="hotel-name"><span>{$hotel['hotel_name']}</span></p>

@@ -71,7 +71,7 @@
                         <div class="col-xs-12 col-md-6">
                             <p class="payment_module pointer-box">
                                 <a class="payment_module_adv">
-                                    <img class="payment_option_logo" src="{$paymentOption->getLogo()}"/>
+                                    <img class="payment_option_logo" src="{$paymentOption->getLogo()}" alt="{$paymentOption->getCallToActionText()|escape:'html':'UTF-8'}"/>
                                     <span class="payment_option_cta">
                                         {$paymentOption->getCallToActionText()}
                                     </span>

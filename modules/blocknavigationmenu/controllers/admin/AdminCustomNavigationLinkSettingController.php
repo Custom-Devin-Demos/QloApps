@@ -409,12 +409,10 @@ class AdminCustomNavigationLinkSettingController extends ModuleAdminController
                     ) {
                         echo 'ok position '.(int) $position.' for custom navigation link '.(int) $pos[1].'\r\n';
                     } else {
-                        echo '{"hasError" : true, "errors" : "Can not update navigation link position '.
-                        (int) $idNavigationLink.' to position '.(int) $position.' "}';
+                        echo '{"hasError" : true, "errors" : "'.$this->l('Can not update navigation link position').' '.(int) $idNavigationLink.' '.$this->l('to position').' '.(int) $position.'"}';
                     }
                 } else {
-                    echo '{"hasError" : true, "errors" : "This navigation link ('.(int) $idNavigationLink.
-                    ') can t be loaded"}';
+                    echo '{"hasError" : true, "errors" : "'.$this->l('This navigation link').' ('.(int) $idNavigationLink.') '.$this->l('can not be loaded').'"}';
                 }
                 break;
             }

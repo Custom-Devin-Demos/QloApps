@@ -579,16 +579,16 @@ class AdminNewsletterController extends ModuleAdminController
                         if ($type == 'range') {
                             if (isset($value[0]) && !empty($value[0])) {
                                 if (!Validate::isUnsignedInt($value[0])) {
-                                    $this->errors[] = Tools::displayError('The \'From\' value is invalid');
+                                    $this->errors[] = Tools::displayError($this->l('The \'From\' value is invalid'));
                                 } else {
                                     $sqlFilter .= ' AND '.pSQL($key).' >= '.pSQL($value[0]);
                                 }
                             }
                             if (isset($value[1]) && !empty($value[1])) {
                                 if (!Validate::isUnsignedInt($value[1])) {
-                                    $this->errors[] = Tools::displayError('The \'From\' value is invalid');
+                                    $this->errors[] = Tools::displayError($this->l('The \'From\' value is invalid'));
                                 } elseif (isset($value[0]) && !empty($value[0]) && $value[0] > $value[1]) {
-                                    $this->errors[] = Tools::displayError('The \'To\' value cannot be less than from value');
+                                    $this->errors[] = Tools::displayError($this->l('The \'To\' value cannot be less than from value'));
                                 } else {
                                     $sqlFilter .= ' AND '.pSQL($key).' <= '.pSQL($value[1]);
                                 }
@@ -596,7 +596,7 @@ class AdminNewsletterController extends ModuleAdminController
                         } else {
                             if (isset($value[0]) && !empty($value[0])) {
                                 if (!Validate::isDate($value[0])) {
-                                    $this->errors[] = Tools::displayError('The \'From\' date format is invalid (YYYY-MM-DD)');
+                                    $this->errors[] = Tools::displayError($this->l('The \'From\' date format is invalid (YYYY-MM-DD)'));
                                 } else {
                                     $sqlFilter .= ' AND '.pSQL($key).' >= \''.pSQL(Tools::dateFrom($value[0])).'\'';
                                 }
@@ -604,9 +604,9 @@ class AdminNewsletterController extends ModuleAdminController
 
                             if (isset($value[1]) && !empty($value[1])) {
                                 if (!Validate::isDate($value[1])) {
-                                    $this->errors[] = Tools::displayError('The \'To\' date format is invalid (YYYY-MM-DD)');
+                                    $this->errors[] = Tools::displayError($this->l('The \'To\' date format is invalid (YYYY-MM-DD)'));
                                 } elseif (isset($value[0]) && !empty($value[0]) && strtotime($value[0]) > strtotime($value[1])) {
-                                    $this->errors[] = Tools::displayError('The \'To\' date cannot be before than from date');
+                                    $this->errors[] = Tools::displayError($this->l('The \'To\' date cannot be before than from date'));
                                 } else {
                                     $sqlFilter .= ' AND '.pSQL($key).' <= \''.pSQL(Tools::dateTo($value[1])).'\'';
                                 }

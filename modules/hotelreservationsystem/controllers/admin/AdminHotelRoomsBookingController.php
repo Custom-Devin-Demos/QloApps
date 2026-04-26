@@ -632,7 +632,7 @@ class AdminHotelRoomsBookingController extends ModuleAdminController
                 // check if product already exists in cart.
                 if ($id_cart) {
                     if (cart::getProductQtyInCart($id_cart, $product->id)) {
-                        $this->errors[] = Tools::displayError('You can only order one quantity for this product.');
+                        $this->errors[] = Tools::displayError($this->l('You can only order one quantity for this product.'));
                     }
                 }
             }

@@ -86,7 +86,7 @@
 		{/if}
 		<div id="page" style="{if $page_name == 'index'}height: 100%;{/if}">
 			<div class="header-container" style="{if $page_name == 'index'}height: 100%;{/if}">
-				<header id="header" style='{if $page_name == "index"}background-image:url("{$link->getMediaLink("`$smarty.const._PS_IMG_`{Configuration::get('WK_HOTEL_HEADER_IMAGE')}")}"); height: 100%;{else}background-color:#252525;{/if}' >
+				<header id="header" role="banner" style='{if $page_name == "index"}background-image:url("{$link->getMediaLink("`$smarty.const._PS_IMG_`{Configuration::get('WK_HOTEL_HEADER_IMAGE')}")}"); height: 100%;{else}background-color:#252525;{/if}' >
 					<div class="banner">
 						<div class="container">
 							<div class="row">
@@ -101,7 +101,7 @@
 							<div class="container">
 								<div class="row">
 									{block name='displayNav'}
-										<nav>{hook h="displayNav"}</nav>
+										<nav aria-label="{l s='Top navigation'}">{hook h="displayNav"}</nav>
 									{/block}
 								</div>
 							</div>
@@ -140,6 +140,7 @@
 					{/block}
 				</header>
 			</div>
+			<main role="main" id="main-content">
 			<div class="columns-container">
 				<div id="columns" class="container">
 					{if $show_breadcrump}

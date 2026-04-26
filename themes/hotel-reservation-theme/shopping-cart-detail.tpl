@@ -32,7 +32,7 @@
                         {block name='shopping_cart_room_type_cover_image'}
                             <p>
                                 <a href="{$link->getProductLink($data_v['id_product'])}">
-                                    <img src="{$data_v['cover_img']}" class="img-responsive" />
+                                    <img src="{$data_v['cover_img']}" class="img-responsive" alt="{$data_v['name']|escape:'html':'UTF-8'}" />
                                 </a>
                             </p>
                             <p class="room_remove_block">
@@ -48,7 +48,7 @@
                             {block name='shopping_cart_room_type_cover_image_mobile'}
                                 <div class="product-xs-img">
                                     <a href="{$link->getProductLink($data_v['id_product'])}">
-                                        <img src="{$data_v['cover_img']}" class="img-responsive" />
+                                        <img src="{$data_v['cover_img']}" class="img-responsive" alt="{$data_v['name']|escape:'html':'UTF-8'}" />
                                     </a>
                                 </div>
                             {/block}
@@ -83,7 +83,7 @@
                                 <div class="room-type-features">
                                 {foreach $data_v['hotel_info']['room_features'] as $feature}
                                     <span class="room-type-feature">
-                                        <img src="{$THEME_DIR}img/icon/form-ok-circle.svg" /> {$feature['name']}
+                                        <img src="{$THEME_DIR}img/icon/form-ok-circle.svg" alt="" /> {$feature['name']}
                                     </span>
                                 {/foreach}
                                 </div>
@@ -126,7 +126,7 @@
                                                         </span>
                                                         {if (($rm_v['amount'] - $rm_v['amount_without_auto_add']) > 0) && (in_array($data_v['id_product'], $discounted_products) || $PS_ROOM_PRICE_AUTO_ADD_BREAKDOWN)}
                                                             <span class="room-price-detail">
-                                                                <img src="{$img_dir}icon/icon-info.svg" />
+                                                                <img src="{$img_dir}icon/icon-info.svg" alt="" />
                                                             </span>
                                                             <div class="room-price-detail-container" style="display: none;">
                                                                 <div class="room-price-detail-tooltip-cont">
@@ -200,7 +200,7 @@
                 <div class="col-sm-2 product-img-block">
                     <p>
                         <a href="{$link->getProductLink($product['id_product'])}">
-                            <img src="{$product['cover_img']}" class="img-responsive" />
+                            <img src="{$product['cover_img']}" class="img-responsive" alt="{$product['name']|escape:'html':'UTF-8'}" />
                         </a>
                     </p>
 
@@ -218,7 +218,7 @@
                     <div class="product-info-container">
                         <div class="product-xs-img">
                             <a href="{$link->getProductLink($product['id_product'])}">
-                                <img src="{$product['cover_img']}" class="img-responsive" />
+                                <img src="{$product['cover_img']}" class="img-responsive" alt="{$product['name']|escape:'html':'UTF-8'}" />
                             </a>
                         </div>
                         <div class="product-xs-info">
@@ -299,7 +299,7 @@
                 <div class="col-sm-2 product-img-block">
                     <p>
                         <a href="{$link->getProductLink($product['id_product'])}">
-                            <img src="{$product['cover_img']}" class="img-responsive" />
+                            <img src="{$product['cover_img']}" class="img-responsive" alt="{$product['name']|escape:'html':'UTF-8'}" />
                         </a>
                     </p>
 
@@ -318,7 +318,7 @@
                     <div class="product-info-container">
                         <div class="product-xs-img">
                             <a href="{$link->getProductLink($product['id_product'])}">
-                                <img src="{$product['cover_img']}" class="img-responsive" />
+                                <img src="{$product['cover_img']}" class="img-responsive" alt="{$product['name']|escape:'html':'UTF-8'}" />
                             </a>
                         </div>
                         <div class="product-xs-info">

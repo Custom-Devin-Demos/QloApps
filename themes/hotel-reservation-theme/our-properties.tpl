@@ -62,7 +62,7 @@
 						<div class="{if $hotelsInfo|count != 1}col-md-6 col-xs-12{else}col-md-6 col-md-offset-3{/if} margin-btm-30">
 							<div class="hotel-address-container">
 								<div class="col-xs-5">
-									<img class="htl-img" style="width:100%" src="{$hotel['image_url']}">
+									<img class="htl-img" style="width:100%" src="{$hotel['image_url']}" alt="{$hotel['hotel_name']|escape:'html':'UTF-8'}">
 								</div>
 								<div class="col-xs-7">
 									<p class="hotel-name"><span>{$hotel['hotel_name']}</span></p>

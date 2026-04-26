@@ -91,7 +91,7 @@
                                                     {if isset($demands_price)}{convertPrice price=$demands_price}{else}{convertPrice price=0}{/if}
                                                     {if (isset($selected_demands) && $selected_demands) || (isset($selected_service_product) && $selected_service_product)}
                                                         <span class="services-info">
-                                                            <img src="{$img_dir}icon/icon-info.svg" />
+                                                            <img src="{$img_dir}icon/icon-info.svg" alt="" />
                                                         </span>
                                                     {/if}
                                                 </p>

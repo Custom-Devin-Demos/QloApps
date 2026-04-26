@@ -152,7 +152,7 @@ class AdminAboutHotelBlockSettingController extends ModuleAdminController
         // by webkul to get media link.
         $imgUrl = $this->context->link->getMediaLink(_MODULE_DIR_.$this->module->name.'/views/img/hotel_interior/'.$imgName.'.jpg');
         if (Tools::file_get_contents($imgUrl)) {
-            return '<img src="'.$imgUrl.'" class="img-thumbnail htlInteriorImg">';
+            return '<img src="'.$imgUrl.'" class="img-thumbnail htlInteriorImg" alt="'.$this->l('Hotel interior image').'">';
         } else {
             return '--';
         }
@@ -373,12 +373,10 @@ class AdminAboutHotelBlockSettingController extends ModuleAdminController
                     if (isset($position) && $objInteriorImg->updatePosition($way, $position)) {
                         echo 'ok position '.(int) $position.' for testimonial block '.(int) $pos[1].'\r\n';
                     } else {
-                        echo '{"hasError" : true, "errors" : "Can not update testimonial block position '.
-                        (int) $idInteriorImage.' to position '.(int) $position.' "}';
+                        echo '{"hasError" : true, "errors" : "'.$this->l('Can not update testimonial block position').' '.(int) $idInteriorImage.' '.$this->l('to position').' '.(int) $position.'"}';
                     }
                 } else {
-                    echo '{"hasError" : true, "errors" : "This testimonial block ('.(int) $idInteriorImage.
-                    ') can t be loaded"}';
+                    echo '{"hasError" : true, "errors" : "'.$this->l('This testimonial block').' ('.(int) $idInteriorImage.') '.$this->l('can not be loaded').'"}';
                 }
                 break;
             }

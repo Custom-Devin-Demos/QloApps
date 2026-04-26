@@ -76,7 +76,7 @@
 		</div>
 		<div class="margin-l-r">
 			{if isset($errors) && $errors}
-				<div class="alert alert-danger">
+				<div class="alert alert-danger" role="alert">
 					<strong>{l s='Error!'}</strong>
 					<ol>
 						{foreach from=$errors key=k item=error}
@@ -89,7 +89,7 @@
 		<div class="containter">
 			<div class="left">
 				<div class="">
-					<img class="" src="{$img_ps_dir}maintenance_banner.png"></img>
+					<img class="" src="{$img_ps_dir}maintenance_banner.png" alt="{l s='Maintenance'}"></img>
 				</div>
 			</div>
 			<div class="right">

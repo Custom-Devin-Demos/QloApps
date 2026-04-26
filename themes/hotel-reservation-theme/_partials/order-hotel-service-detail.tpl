@@ -25,7 +25,7 @@
         {block name='order_hotel_product_image'}
             <div class="col-xs-3 col-sm-2">
                 <a href="{$link->getProductLink($product.id_product)|escape:'html':'UTF-8'}" title="{$product.name|escape:'html':'UTF-8'}" target="_blank">
-                    <img class="img img-responsive img-room-type" src="{$product.cover_img|escape:'html':'UTF-8'}" />
+                    <img class="img img-responsive img-room-type" src="{$product.cover_img|escape:'html':'UTF-8'}" alt="{$product.name|escape:'html':'UTF-8'}" />
                 </a>
             </div>
         {/block}

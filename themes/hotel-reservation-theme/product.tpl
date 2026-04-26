@@ -288,7 +288,7 @@
 																	{foreach from=$features key=ftr_k item=ftr_v}
 																		<div class="col-md-3 col-sm-4 col-xs-6">
 																			<div class="rm_ftr_wrapper" title="{$ftr_v.name|escape:'html':'UTF-8'}" alt="{$ftr_v.name|escape:'html':'UTF-8'}" >
-																				<img src="{$link->getMediaLink("`$ftr_img_src|escape:'html':'UTF-8'`{$ftr_v.value|escape:'html':'UTF-8'}")}">  {$ftr_v.name|escape:'html':'UTF-8'}
+																				<img src="{$link->getMediaLink("`$ftr_img_src|escape:'html':'UTF-8'`{$ftr_v.value|escape:'html':'UTF-8'}")}" alt="{$ftr_v.name|escape:'html':'UTF-8'}">  {$ftr_v.name|escape:'html':'UTF-8'}
 																			</div>
 																		</div>
 																	{/foreach}
@@ -406,7 +406,7 @@
 														<div class="hotel-info-wrap">
 															{if isset($hotel_image_link) && $hotel_image_link}
 																<div class="hotel-image-wrap">
-																	<img class="img img-responsive" src="{$hotel_image_link}">
+																	<img class="img img-responsive" src="{$hotel_image_link}" alt="{$hotel_name|escape:'html':'UTF-8'}">
 																</div>
 															{/if}
 															<div>
@@ -748,7 +748,7 @@
 			{/if}
 		{else}
 			<div class="bootstrap">
-				<div class="alert alert-warning">
+				<div class="alert alert-warning" role="alert">
 					{l s='This room type has not enough information. Please save information of related hotel and other required room information for the booking of this room type.'}
 				</div>
 			</div>
