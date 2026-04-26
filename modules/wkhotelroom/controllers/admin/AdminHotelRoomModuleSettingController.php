@@ -168,7 +168,7 @@ class AdminHotelRoomModuleSettingController extends ModuleAdminController
                 ImageType::getFormatedName('home')
             );
         }
-        return '<img src="'.$prodImg.'" class="img-thumbnail htlRoomImg">';
+        return '<img src="'.$prodImg.'" class="img-thumbnail htlRoomImg" alt="'.$this->l('Hotel room image').'">';
     }
 
     public function initContent()
@@ -446,12 +446,10 @@ class AdminHotelRoomModuleSettingController extends ModuleAdminController
                     ) {
                         echo 'ok position '.(int) $position.' for hotel room block '.(int) $pos[1].'\r\n';
                     } else {
-                        echo '{"hasError" : true, "errors" : "Can not update hotel room block position '.
-                        (int) $idRoomBlock.' to position '.(int) $position.' "}';
+                        echo '{"hasError" : true, "errors" : "'.$this->l('Can not update hotel room block position').' '.(int) $idRoomBlock.' '.$this->l('to position').' '.(int) $position.'"}';
                     }
                 } else {
-                    echo '{"hasError" : true, "errors" : "This hotel room block ('.(int) $idRoomBlock.
-                    ') cant be loaded"}';
+                    echo '{"hasError" : true, "errors" : "'.$this->l('This hotel room block').' ('.(int) $idRoomBlock.') '.$this->l('can not be loaded').'"}';
                 }
                 break;
             }

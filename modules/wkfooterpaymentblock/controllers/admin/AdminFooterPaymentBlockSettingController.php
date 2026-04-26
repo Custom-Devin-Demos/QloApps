@@ -175,7 +175,7 @@ class AdminFooterPaymentBlockSettingController extends ModuleAdminController
 
         //validate fields
         if (!trim($paymentName)) {
-            $this->errors[] = Tools::displayError('Payment\'s Name is a required field.');
+            $this->errors[] = Tools::displayError($this->l('Payment\'s Name is a required field.'));
         }
         if (isset($_FILES['payment_image']['tmp_name']) && $_FILES['payment_image']['tmp_name']) {
             if ($error = ImageManager::validateUpload($_FILES['payment_image'], Tools::getMaxUploadSize())) {
@@ -236,12 +236,10 @@ class AdminFooterPaymentBlockSettingController extends ModuleAdminController
                     if (isset($position) && $objPaymentBlockInfo->updatePosition($way, $position)) {
                         echo 'ok position '.(int) $position.' for payment block '.(int) $pos[1].'\r\n';
                     } else {
-                        echo '{"hasError" : true, "errors" : "Can not update payment block '.
-                        (int) $idPaymentBlock.' to position '.(int) $position.' "}';
+                        echo '{"hasError" : true, "errors" : "'.$this->l('Can not update payment block position').' '.(int) $idPaymentBlock.' '.$this->l('to position').' '.(int) $position.'"}';
                     }
                 } else {
-                    echo '{"hasError" : true, "errors" : "This payment block ('.(int) $idPaymentBlock.
-                    ') cant be loaded"}';
+                    echo '{"hasError" : true, "errors" : "'.$this->l('This payment block').' ('.(int) $idPaymentBlock.') '.$this->l('can not be loaded').'"}';
                 }
 
                 break;

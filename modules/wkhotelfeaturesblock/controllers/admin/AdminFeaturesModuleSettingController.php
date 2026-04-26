@@ -422,12 +422,10 @@ class AdminFeaturesModuleSettingController extends ModuleAdminController
                     if (isset($position) && $objFeatureBlock->updatePosition($way, $position)) {
                         echo 'ok position '.(int) $position.' for amenity block '.(int) $pos[1].'\r\n';
                     } else {
-                        echo '{"hasError" : true, "errors" : "Can not update amenity block position '.
-                        (int) $idFeatureBlock.' to position '.(int) $position.' "}';
+                        echo '{"hasError" : true, "errors" : "'.$this->l('Can not update amenity block position').' '.(int) $idFeatureBlock.' '.$this->l('to position').' '.(int) $position.'"}';
                     }
                 } else {
-                    echo '{"hasError" : true, "errors" : "This amenity block ('.(int) $idFeatureBlock.
-                    ') can t be loaded"}';
+                    echo '{"hasError" : true, "errors" : "'.$this->l('This amenity block').' ('.(int) $idFeatureBlock.') '.$this->l('can not be loaded').'"}';
                 }
                 break;
             }
